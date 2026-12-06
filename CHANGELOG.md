@@ -1,4 +1,138 @@
+## [1.1.0-rc.35] — 2026-12-05 (candidate, package 03.70, helper 94453)
+
+Codex's rc.34 with faster film decoding. Console verification pending; not published.
+
+- New: Films decode on all six game cores. The player now spreads the work across the PS4's cores instead of leaving it to one. Off switch: /data/novacore-lab/decode-cores.off.
+- New: When a heavy film falls behind the player skips the smoothing filter on every frame until it has caught up and then goes back to full quality. Off switch: /data/novacore-lab/deblock-boost.off.
+- Changed: Everything from rc.34 stays, including the Hub focus and Continue fixes.
+- Testing: needs John's console check of Crocodile Dundee. video.log shows the decoder thread cores and any deblock boost.
+
+## [1.1.0-rc.34] — 2026-12-05 (candidate, package 03.69, helper 94453 unchanged)
+
+rc.33 Home and film-playback fixes. Host checks passed; PS4 verification is still required. Not published.
+
+- New: Home focus is clean: the card border lights in its theme colour and the card lifts slightly. The moving corner brackets are gone.
+- Fixed: Continue recognises the current successful game-launch records, remembers an accepted launch immediately and shows the game's artwork even when a Library filter hides that game. Failed requests do not become the last game.
+- Fixed: Software video conversion now goes directly from the decoded picture to RGBA through FFmpeg, removing the intermediate NV12 copy and scalar pixel loop. Host colour, bounds and scaling checks passed; Crocodile Dundee smoothness still needs the console test. Off switch: /data/novacore-lab/ff-rgba.off.
+- Changed: Local films use FFmpeg by default after the hardware-player test failed again. The experimental hardware route requires /data/novacore-lab/film-hardware.on and remains disabled whenever /data/novacore-lab/film-hardware.off exists. Wallpapers, Quick Menu blades and helper 94453 are unchanged.
+- Testing: Check Home focus, Continue after a successful launch and return, Continue with a Library filter, and Crocodile Dundee picture, sound, pause and seek. Do not repeat a console crash for logs. This build has not yet been console verified.
+
+## [1.1.0-rc.33] — 2026-12-05 (candidate, package 03.68, helper 94453)
+
+rc.32 with the new Nova Hub home screen, a new boot animation that rolls into it, and the film crash fixed. Console verification pending; not published.
+
+- New: Nova Hub is the new home screen. Live cards show what you were playing, watching and listening to, your friends online, your PC games, LAN rooms, favourites and the scene news, with a days-played strip. Your old home is still on the Theme page as Nova Dashboard and you can switch back any time.
+- New: A new boot animation rolls into Home. The Nova logo turns in while a ring fills with real loading progress, then flies up into the header as the Hub cards rise into place. Off switch: /data/novacore-lab/boot-roll.off.
+- Fixed: Films no longer crash Nova on the PS4 hardware player. They always use the steady player, not the developer test player. To use the hardware player again after the rc.32 crash delete /data/novacore-lab/film-hardware.off.
+- Changed: The top bar, trophies, profile, Nova bar and Quick Menu are unchanged.
+- Testing: needs John's console check of the boot, the Hub and Crocodile Dundee II.
+
+## [1.1.0-rc.32] — 2026-12-05 (candidate, package 03.67, helper 94453)
+
+rc.31 with the pictures back on the top bar panels and local films on the PS4 hardware player. Console verification pending; not published.
+
+- New: The top bar panels show the PS button pictures at the bottom and the game icons, friend pictures and trophy cups again, even when you open the top bar before the Quick Menu. Off switches: /data/novacore-lab/glyph-footer.off and row-pictures.off.
+- New: Local MP4 films play on the PS4 hardware video player, so heavy 720p and 1080p encodes no longer stutter. If the hardware player cannot open a file Nova uses the software player instead. MKV and HEVC files stay on the software player. Off switch: /data/novacore-lab/film-hardware.off.
+- Changed: The Quick Menu blades are unchanged.
+- Testing: needs John's console check of a top bar panel footer and the films that stuttered.
+
+## [1.1.0-rc.31] — 2026-12-05 (candidate, package 03.66, helper 94452)
+
+rc.30 with the clean top bar panel for every theme, pictures back on it, and smoother 720p films. Console verification pending; not published.
+
+- New: The top bar panels are clean in every theme, including themes that use the original colours: one thin border, no thick strip down the left or bar across the top, no glow rings.
+- New: Game icons, friend pictures and trophy cups show on the top bar panels again in every theme. Off switch: /data/novacore-lab/row-pictures.off.
+- Fixed: 720p films (for example YIFY BluRay encodes) no longer stutter: the frames nothing else is built from skip the deblocking filter, as 1080p already did, while every reference frame stays exact. Off switch: /data/novacore-lab/video-smooth.off.
+- Changed: The Quick Menu blades are unchanged.
+- Testing: needs John's console check of a top bar panel (border, pictures) and one of the films that stuttered.
+
+## [1.1.0-rc.30] — 2026-12-05 (candidate, package 03.65, helper 94451)
+
+rc.29 with the themed top bar panels tidied, PS button pictures back on them, and the game info box following theme changes. Console verification pending; not published.
+
+- New: The themed top bar panels are cleaner: one thin border in your theme's main colour instead of the three glow rings, no side strip or fading bars, and the footer, divider, badge and all the text use the theme colours. Without a theme the panel is as before.
+- New: The top bar panels show the PS button pictures (Cross, Up/Down, Left/Right, Circle) at the bottom again when a theme is in use, not just letters. Off switch: /data/novacore-lab/glyph-footer.off.
+- Fixed: The game info box under the tiles changes to your new theme colours a few seconds after you change the theme, without a restart.
+- Changed: The Quick Menu blades are unchanged.
+- Testing: needs John's console check of a top bar panel, the button pictures and the game info box after a theme change.
+
+## [1.1.0-rc.29] — 2026-12-05 (candidate, package 03.64, helper 94450)
+
+rc.28 plus the PS dash ShellUI in your Nova theme colours and a calm glow on the Nova tiles. Console verification pending; not published.
+
+- New: The top bar panels (What's New, Friends, Messages, Trophies and the rest) and the game info box under the tiles now use your Nova theme's colours, the same way the Quick Menu already does. Off switch: /data/novacore-lab/qm-theme.off.
+- New: The Nova tiles on the PS home have a still, soft glow in your theme's main colour instead of the running neon pink and blue frame. A little stronger on the focused tile. Off switch for the old frame: /data/novacore-lab/tile-halo.off.
+- Changed: The Quick Menu blades are unchanged. While a theme is in use the top bar panels use the plain panel so they can take its colours; the game info box picks up a new theme after a restart.
+- Testing: needs John's console check of the top bar panels, the game info box and the Nova tile glow.
+
+## [1.1.0-rc.28] — 2026-12-05 (candidate, package 03.63, helper 94449)
+
+rc.27 plus the real fix for the blank box and the off-centre Quick Menu. Console verification pending; not published.
+
+- New: Dash helper 94449 fixes the blank box beside the Quick Menu and top bar panels and the menu moving after the top bar. An old 1200-widget limit left top bar panel rows uncreated, and filling those rows moved, shrank and coloured the whole menu; the limit is now 1800 so every row exists.
+- Changed: Everything from rc.27 stays, including all rc.26 features and fixes.
+- Testing: needs John's console check of the Quick Menu and top bar panels after visiting the top bar. qm-overlay.log should say 0 widgets left out, and the dump94448 log lines should show the menu root at 0,0 1920x1080.
+
+## [1.1.0-rc.27] — 2026-12-05 (candidate, package 03.62, helper 94448)
+
+rc.26 with every feature and fix kept, plus a fix for the blank box beside the Quick Menu and top bar panels. Console verification pending; not published.
+
+- New: Dash helper 94448 gives every Quick Menu and top bar panel container an explicit see-through background, so the blank box beside the menu and the top bar panels should be gone. It is the rc.21/rc.22 helper code with only this change and a one-time log of the big visible menu parts.
+- Changed: Everything from rc.26 stays: YouTube Music tab, YouTube Now Playing pill, PC game covers, player controls, and holding the touchpad opens only the Quick Menu.
+- Testing: needs John's console check of the Quick Menu and top bar panels. If the box is still there, qm-overlay.log lists every big visible menu part (dump94448 lines) to pin it down.
+
+## [1.1.0-rc.26] — 2026-12-05 (candidate, package 03.60, helper 94447)
+
+rc.25 with one fix: holding the touchpad opens only the Quick Menu again. Console verification pending; not published.
+
+- New: Holding the touchpad opens only the Quick Menu again, and PC games no longer pops up with it. The PS4 reports a touchpad press as Options too, so every Quick Menu hold also counted as the hold-Options shortcut; Options now counts only when the real Options button is down. Off switch for the shortcut: /data/novacore-lab/hold-options-pc.off.
+- Changed: Nothing else. Same Quick Menu and ShellUI helper as rc.25 (94447, the rc.21/rc.22 code).
+
+## [1.1.0-rc.25] — 2026-12-04 (candidate, package 03.59, helper 94447)
+
+Puts back the Quick Menu and ShellUI that worked in rc.21 and rc.22, and keeps the rc.23 and rc.24 app fixes. Console verification pending; not published.
+
+- New: Dash helper 94447 is helper 94444 from rc.21 and rc.22, the same code byte for byte with only its build number changed. The Quick Menu, top bar, hover box and Blade Guide work as they did in rc.22, and the rc.23 and rc.24 ShellUI changes are gone.
+- Fixed: Player controls come back on YouTube, NovaFlix and the other players. The old guard switched them off after two videos were closed within 5 seconds; the guard now only counts a real crash, and an older player-controls.disabled no longer hides them. Off switch: /data/novacore-lab/player-controls.off.
+- Changed: The rc.23 and rc.24 app changes stay: YouTube Music has its own Media tab, the YouTube Now Playing pill sits below the Media tabs, and PC game covers refresh on the first list load and on Triangle.
+- Testing: needs John's console check of the Quick Menu, top bar and player controls. The Quick Menu still does not block the pad over a PC game in Moonlight; that fix comes next.
+
+## [1.1.0-rc.24] — 2026-12-04 (candidate, package 03.58, helper 94446)
+
+Corrects rc.23 regressions reported by John. Console verification pending; not published.
+
+- New: Player controls use a draw-scoped two-crash guard, preserving the older disabled marker while restoring the repaired controls by default.
+- New: ShellUI recovery checks actual overlay-scene loss and respects intentionally hidden guide and dropdown layers.
+- Fixed: Transparent ShellUI container panels now have an explicit zero-alpha background. Removed the forced root opacity, descendant visibility and root resizing added in rc.23; panel and guide layout own their geometry again.
+- Fixed: The YouTube browsing Now Playing pill has its own row below the four Media tabs and shoulder badges. Listening status and volume text also stay above the player controls and fallback hints.
+- Fixed: PC games fetches fresh covers on the first list load and on Triangle Refresh. Content-specific picture paths refresh the displayed texture; failed downloads retain the previous cover. Existing cached files are preserved.
+- Testing: host checks and package extraction do not prove console pixels; green-box removal, centred Quick Menu, top-bar panels and video controls require console confirmation. PC game covers are a separate Sunshine update.
+
+## [1.1.0-rc.23] — 2026-12-04 (candidate, package 03.57, helper 94445)
+
+ShellUI and Quick Menu reliability changes, YouTube Music beside YouTube, and a companion PC Stream lifecycle repair. Console-unverified; not published.
+
+- New: YouTube Music has its own Media tab beside YouTube. Radio keeps its own sources; songs, albums, artists, search and saved playlists keep the existing YouTube Music service and Quick Menu playback.
+- Fixed: top-bar panels and the Blade Guide no longer repaint each other's widget trees. Native dropdown content is hidden only while Nova's matching panel is open, then its previous visibility is restored; the Sony icons are not animated or resized.
+- Fixed: hover can re-arm after closing a top-bar panel on the same icon, using current system-area focus rather than a stale game-row latch.
+- Fixed: controller-focus discovery continues past modules that only provide launching. Native focus calls have their own scoped two-crash guard, brief status retries and throttled release retries. Older disabled guard files remain intact.
+- Changed: the visual Quick Menu scene uses non-focusing overlay settings and explicitly shows its root. The tester's invisible-menu report still needs console verification; log claims of SHOWN are not proof of visible pixels.
+- Changed: companion PC kit v5 records game process identity for session cleanup, adds a Stop undo step, and handles an ordinary launcher Run, Play or Launch button automatically. It refuses licence, save-conflict, administrator and security prompts. PC setup stays reviewable and requires Y; this package does not silently change Sunshine.
+- New: PC games includes Little Misfortune and Road to Vostok with matching covers in the companion library update.
+- Changed: Quick Menu checks scene and widget visibility while open, retries a lost or hidden scene once, then closes and releases input if recovery fails. Zero-size overlay roots are repaired from readback; qm-visibility.off disables only this watchdog. Controller-focus crash markers cover native calls rather than the whole menu session; the two-crash guard remains.
+- Testing: includes rc.22 and helper 94444's features. Top-bar opening/closing, in-game input capture, tester menu visibility, YouTube Music playback, PC game stop/switch and launcher prompts remain console/device checks until confirmed.
+
 # NovaCore changelog
+
+## [1.1.0-rc.22] — 2026-12-03 (DEV build, package 03.56, helper 94444)
+
+rc.21 plus PC games in a Cover Flow that plays through Nova Stream, short words next to every button in the bottom bar, and the real YouTube Music. Console-unverified.
+
+- New: PC games in a Cover Flow, like Nova's Library: your PC's games slide past as big covers, with the picked game in the middle and its name at the bottom. X starts the game on your PC and plays it in Nova Stream (NSTR00001), so Nova no longer sends you to Moonlight; Moonlight for PS4 is only used when Nova Stream isn't installed. Games without a cover get Nova's own tile, and Sunshine's Desktop and Steam Big Picture entries are hidden. Off switches: /data/novacore-lab/pc-coverflow.off, /data/novacore-lab/pc-stream-builtin.off, /data/novacore-lab/pc-page-fix.off.
+- New: the bottom bar now says what each button does. Every button picture has a short word next to it (Select, Back, Play, Sort, Game hub and so on) in every layout: Nova, Dashboard, Nova PS5, Nova XMB, Series, Switch and the PC games page. Buttons that do nothing on a page are left out instead of shown without a word.
+- Fixed: YouTube Music in Media > Audio is now the real YouTube Music: songs, albums, artists and playlists with square cover art, its Top songs chart and up-next picks. Off switch: /data/novacore-lab/ytmusic-real.off.
+- Fixed: in the Nova PS5 layout the bottom bar sat on top of the Sources tiles on the Media page (NovaFlix and YouTube). The rows now stop just above the bar, so it sits on its own clear strip.
+- Carries everything from 1.1.0-rc.21. The YouTube Music change also needs the Nova server update; until the server has it, the YouTube Music tab keeps the rc.21 list.
 
 ## [1.1.0-rc.21] — 2026-12-03 (DEV build, package 03.55, helper 94444)
 
