@@ -1,4 +1,4 @@
-![NovaCore v1.1.0-rc.21 banner](docs/screenshots/v1.1.0-rc.21/banner.png)
+![NovaCore v1.1.0-rc.35 banner](docs/screenshots/v1.1.0-rc.35/banner.png)
 
 # NovaCore 🦦
 
