@@ -1,3 +1,123 @@
+## [1.1.0-rc.44] — 2026-12-09 (local candidate, package 03.79, helper 94461)
+
+NovaCore rc.44 by WetOttersPocket adds nexHEN support next to GoldHEN, brings the dash helper back after rest mode, shows real case reflections and makes the L3 flip case match the new cases. Console validation is pending. No publication.
+
+- New: nexHEN support. On a PS4 running nexHEN by ItsJokerZz, Nova puts its boot payload and dash helper in place and asks nexHEN to load the payload at every start, the same way Nova sets up GoldHEN AutoRun. nexHEN keeps its own payload list; Nova never edits it by hand. Nova asks nexHEN for the access it needs and skips GoldHEN-only calls, so it opens normally without GoldHEN. Settings > Nova > Health check shows which homebrew enabler is running. Nothing changes on GoldHEN.
+- New: Case reflections. The Library reflections show the real case and cover, mirrored under each game and fading into the floor. Off switch: /data/novacore-lab/case-reflection.off.
+- New: L3 Flip case. It turns the new PlayStation-style case over, starting exactly where the case sits in your layout. The back is laid out like a real back cover: band, title, a big screenshot and three thumbnails to browse with Square, info chips for year, playtime and size, a rating box, small print with the title ID and version, and a barcode strip. The description panel is unchanged. Off switch: /data/novacore-lab/game-cases.off.
+- Fixed: The dash helper comes back after rest mode. HEN only runs Nova's boot payload when it starts, so if the PS4 home screen restarted during rest mode the Quick Menu add-ons stayed off until Nova sat on Home for a while. Nova now checks 8 seconds after you are back on Home and loads the helper again if it is gone, and the helper refreshes Nova Online as soon as the PS4 wakes. Off switch: /data/novacore-lab/wake-check.off.
+- Fixed: The dash helper no longer stays off for a whole boot when the PS4 starts while Nova is being installed. It checks again every 2 seconds for up to 10 minutes and starts as soon as Nova is there.
+- Fixed: Many more games get their real cover. Games whose details Nova had never looked up showed the framed icon; Nova now asks the game-data service for their IGDB match first. Apps such as Netflix and Plex keep the framed icon, because apps have no box art. Covers missed by rc.43 are tried again.
+- Testing: On John's PS4, rc.43 showed the new cases, but L3 still flipped to the old square case. The Star Wars Table still keeps the previous case. The flip needs John's PS4 check. nexHEN support was written from nexHEN's public source and needs a check on a nexHEN console. Helper 94461 compiles with imports identical to 94460.
+
+## [1.1.0-rc.43] — 2026-12-09 (local candidate, package 03.78, helper 94460 unchanged)
+
+NovaCore rc.43 by WetOttersPocket brings PlayStation-style game cases with real covers to the Library, ten Prestige badges, working held-stick fast scroll and a badge start-up fix. Console validation is pending. No publication.
+
+- New: Game cases. Every Library layout that draws covers through Nova's shared case shows a PlayStation-style case with a blue band, hinge ridge and a shine on the focused game. A real front cover fills the case, cropped to its shape and never stretched; until one is saved the case shows the game's own icon framed with its title. Off switch: /data/novacore-lab/game-cases.off.
+- New: Real game covers. Nova fetches each game's front cover once, one at a time while the Library is open, and keeps it in /data/novacore-lab/covers. It uses the IGDB cover Nova's game-data service already matched, at double size, then John's cover mirror, then Nova Online's TheGamesDB lookup. Only a portrait box cover at least 480 pixels tall is used. Off switch: /data/novacore-lab/cover-fetch.off.
+- New: Prestige I to X badges, original designs. One unlocks for every 50 hours of Nova playtime; Prestige X spins. Off switch: /data/novacore-lab/badges.off.
+- Fixed: Holding the left stick in the Library and Settings now scrolls and speeds up. The stick moved only once per push before, so the rc.39 acceleration never started. Off switch: /data/novacore-lab/stick-acceleration.off.
+- Fixed: Your badge no longer shows as a plain black circle after Nova starts. A badge picture that fails to load at start-up is retried instead of being remembered as missing.
+- Testing: The Star Wars Table and the back of the L3 flip page keep the previous case for now. The server covers route and the Prestige badges went live on 9 Dec with John's OK, tested on the server and backed up first. The cases, cover downloads and fast scroll need John's PS4 check.
+
+
+## [1.1.0-rc.42] — 2026-12-08 (local candidate, package 03.77, helper 94460)
+
+NovaCore rc.42 by WetOttersPocket fixes the NovaFlix stream crash and three overlapping or unwanted screens from John's console check. Console validation is pending. No publication.
+
+- Fixed: NovaFlix streams no longer crash Nova. Live and HLS streams opened the PS4 hardware video decoder first, and on 13.02 it crashed before the first picture. They now use the software decoder, like YouTube and local films. The hardware decoder is opt-in for testing: /data/novacore-lab/video-hardware.on.
+- Fixed: The Quick Menu station heading and its count no longer overlap. The count ("45 stations", "12 tracks") sits flush right, placed by its measured width, because 13.02 ignored its right alignment.
+- Fixed: YouTube's "YouTube on Nova" brand and the featured-video heading no longer overlap. With a featured video they share one line, for example YOUTUBE ON NOVA · PICKED FOR YOU.
+- Changed: The health check no longer opens by itself when Nova starts. It stays in Settings > Nova > Health check.
+- New: Badges on Nova Online. Earned badges come from the server, friends see the badges you pick, and Nova Dev only ever goes to WetOttersPocket. Nova names can now be changed any time; a spam guard of 10 changes an hour remains. This server change was made with John's OK on 8 Dec and backed up first. Off switch: /data/novacore-lab/badges.off.
+- Testing: On John's PS4, rc.41's smooth Music controls, the server badges and the name change were confirmed working. Helper 94460 compiles with imports identical to 94459. The stream fix, headings and start-up need John's PS4 check.
+
+
+## [1.1.0-rc.41] — 2026-12-08 (local candidate, package 03.76, helper 94459)
+
+NovaCore rc.41 by WetOttersPocket makes the rc.40 Quick Menu control pictures actually appear on firmware 13.02. Console validation is pending. Server unchanged; no publication.
+
+- New: Quick Menu music buttons and the volume knob are smooth round pictures in your exact theme colours. 13.02 cannot recolour pictures, so the dash helper asks Nova for the colours it needs and Nova draws them; open Nova once after installing or after changing theme. Off switch: /data/novacore-lab/qm-smooth.off.
+- Fixed: Nova makes the Quick Menu picture folders readable by the PS4 menu, so the switch artwork, the control pictures and the badge pictures can load there. Read access is only ever added, never removed.
+- Testing: On John's PS4, rc.40 installed helper 94458, which logged that 13.02 has no picture tint, so only the small icons changed. Helper 94459 compiles with imports identical to 94458. The new round buttons need John's PS4 check.
+
+
+## [1.1.0-rc.40] — 2026-12-08 (local candidate, package 03.75, helper 94458)
+
+NovaCore rc.40 by WetOttersPocket adds 16 new badges and smooth Quick Menu audio controls, and fixes Media centring, station names, name changes and Quick Menu controller focus. Console validation is pending. Server unchanged; no publication.
+
+- New: 16 new badges, ten of them animated top-tier badges: Supernova, Event Horizon, Phoenix, Wyrm Eye, Crystal Crown, Storm Core, Galaxy Brain, Neon Arcade, Diamond Heart and Comet Rider. Also Speedrunner, Collector, Party Animal, Trophy Hunter, Extra Life and Binge Mode. They show as locked with how to earn them until the server awards them. Off switch: /data/novacore-lab/badges.off.
+- New: Smooth Quick Menu audio controls. Music buttons and the volume slider use pictures in your theme colours: round buttons, real play, pause, skip and stop icons, speaker icons and a round slider knob. The old drawing stays as the fallback. Off switch: /data/novacore-lab/qm-smooth.off.
+- Fixed: Media tabs stay centred when you switch to YouTube or YouTube Music. The YouTube / YouTube Music switch has its own space on the right and no longer pushes the tabs or overlaps them. Off switch: /data/novacore-lab/media-3tabs.off.
+- Fixed: Favourite station names in the Quick Menu are shortened to fit their row, so the text no longer overlaps.
+- Fixed: A Nova name change shows everywhere as soon as the server confirms it: Nova pages, the Quick Menu header and Home blade, and the saved profile name.
+- Fixed: When the 13.02 system library has no controller-focus calls, the Quick Menu now asks ShellUI's own launcher service for them, so the game behind the menu should stop reacting to the controller. reskin.log records which route was found. Off switch: /data/novacore-lab/qm-game-input-mono.off.
+- Fixed: The Home profile badge draws on top of the avatar ring, and short pauses while holding the stick no longer reset the scroll speed-up.
+- Fixed: Settings > Nova health check recognises the running helper; the helper reported an old build number before.
+- Testing: Host compile of the helper passed with imports identical to 94457. Controller focus, the new Quick Menu pictures, name changes and Media layout need John's PS4 check. The new badges need a server award rule before anyone can earn them; the Nova Dev badge stays a server-only grant. No server or console changes were made.
+
+
+## [1.1.0-rc.39] — 2026-12-07 (local candidate, package 03.74, helper 94457)
+
+NovaCore rc.39 addresses the latest console feedback and adds spatial Home navigation, held-stick acceleration and badge-unlock notifications. Console validation is pending. Server unchanged; no publication.
+
+- New: Home Hub follows the visible card positions in all four directions with the analogue stick or D-pad. Down reaches lower cards before the Nova Bar. Off switch: /data/novacore-lab/home-spatial-nav.off.
+- New: Holding the left analogue stick in Library or Settings accelerates scrolling in all four directions: single-step nudges, then two steps per repeat after 0.7 seconds and three after 1.6 seconds. Release, reversal or a pause resets it. Off switch: /data/novacore-lab/stick-acceleration.off.
+- New: Newly earned badges trigger a PS4 system popup with the badge artwork and name. A per-account saved baseline prevents old badges replaying at startup; popups respect DND and notification preferences. Off switch: /data/novacore-lab/badge-popup.off.
+- Fixed: The Quick Menu station highlight follows the visible row after scrolling, keeping it inside the Music blade above the footer.
+- Fixed: Social friends and message rows share the same full width and 44-pixel height, with six visible rows and scrolling below the gamer card. Content on later blades starts below the header.
+- Fixed: Controller-focus discovery continues past the first module exporting app launch, allowing the game-input focus API to be found in later modules. Transient focus requests have bounded retries; closing the menu restores game input. Actual game-input isolation still needs a PS4 test.
+- Fixed: The original rounded Media tabs and YouTube/Music selector are centered together when visible. Other modes center the main tabs alone; the duplicate selector draw is removed. Refresh feed remains on the page and R3.
+- Fixed: Opaque backing beneath avatar badges masks the picture outline ring in Nova and the Quick Menu, including the gamer card. The main Profile badge is smaller, at 38 percent of the avatar width, and draws after its final outline; badge sizes on other screens stay unchanged. Only known, earned badges are displayed.
+- Testing: PS4 cross-compilation, actual helper widget planning and Home/held-stick regression checks are required before packaging. Final rendering, popup delivery, controller focus and scroll feel need console verification. The exclusive Nova Dev badge remains a server-only grant to John's account; no badge ownership or server configuration is changed locally. No EQ is included.
+
+
+## [1.1.0-rc.38] — 2026-12-06 (local candidate, package 03.73, helper 94456)
+
+NovaCore rc.38 restores the original Media look and polishes Quick Menu layout, controls and avatar badges. Host checks are recorded in the handoff; the revised UI needs John's PS4 check. No server deployment or publication.
+
+- New: Media uses the original compact rounded tabs and sliding focus pill again. The YouTube/Music selector has its own space; the oversized full-width toolbar is gone. Off switch: /data/novacore-lab/media-3tabs.off.
+- New: An earned extra badge appears on account avatars when no main badge is selected. An explicit earned main badge takes priority; hidden, unknown and unearned badges are not displayed. Off switch: /data/novacore-lab/badges.off.
+- New: Quick Menu uses smooth switch artwork, a thin antialiased focus border and a slow, subtle pulse. Header name and NOVACORE have wider, separate bounds. Off switches: /data/novacore-lab/qm-v2.off and qm-glow.off.
+- New: The Quick Menu Music card is 20 percent shorter, with smaller transport controls and five compact station rows above the footer. Playback and volume controls remain available. Off switch: /data/novacore-lab/qm-v2.off.
+- Fixed: Social rows start below the complete gamer-card background with a clear gap. The badge sits on the avatar corner in the header and gamer card. Friend row and peer-card overlays use synced badge data when supplied.
+- Fixed: Badge ownership and picks refresh after startup. Cross selects the main badge; Triangle manages extras. Shared native avatar rendering covers Home tiles and themes as well as Profile, Friends, messages and parties. The existing authenticated badge-sync route publishes visible picks only when the server advertises support; no server capability is invented or deployed.
+- Fixed: YouTube keeps Refresh feed in the page action row and on R3, without duplicating it in the tab bar. yt-refresh.off remains the off switch. YouTube and on Nova labels have separate space.
+- Testing: The actual empty-main/earned-extra configuration passes the ownership regression. The real helper planner reports zero dropped widgets at three menu scales and verifies header text, complete Social gamer-card spacing and five Music rows. PS4 rendering, input and cross-account badge sharing still need console/server checks; no release is published.
+
+
+## [1.1.0-rc.37] — 2026-12-06 (local candidate, package 03.72, helper 94455)
+
+NovaCore rc.37 fixes the layouts reported in John's console photos. Host validation is complete; PS4 visual and input checks are still required. Nothing has been deployed or published.
+
+- New: YouTube has a Refresh feed button and an R3 shortcut. Refresh runs in the background and retains the existing feed if the request fails. Off switch: /data/novacore-lab/yt-refresh.off.
+- New: Quick Menu Home uses graphical switches with fitted labels and separate action cards. Off switch: /data/novacore-lab/qm-v2.off.
+- New: Nova Play shows installed game covers and real friends, including offline friends, alongside game, party and message actions. Off switch: /data/novacore-lab/play-lobby.off.
+- Fixed: Media tabs, YouTube Music switching and refresh share one reserved toolbar without the overlapping second tab strip. The three-tab rollback remains media-3tabs.off.
+- Fixed: Quick Menu uses the active Nova account name through a user-ID-checked bridge. Account name, picture, badge, extras, clock and status have separate bounds.
+- Fixed: The selected badge follows own-account pictures across native Home, profile, Social and Quick Menu surfaces. Main and extra badge artwork stays enabled unless badges.off or dash-badge.off applies.
+- Fixed: Social rows fit their actual card widths. Compact message rows use one line. Header and compact-row corrections run after the legacy painter.
+- Fixed: Unused header artwork and redundant widgets no longer exhaust the ShellUI widget budget. The actual helper planner fits the tested menu scales with zero dropped widgets.
+- Fixed: Manual DND off overrides automatic DND notifications. Clock and sound switches use the existing real preferences. Off files are archived when switching a feature back on.
+- Testing: Cross-compilation, helper import equality, widget planning and package extraction checks are required. Console rendering, navigation, refresh and account switching still need John's PS4 check. Server and PS4 files are untouched by this build.
+
+## [1.1.0-rc.36] — 2026-12-06 (local candidate, package 03.71, helper 94454)
+
+NovaCore rc.36 is a local review candidate by WetOttersPocket. No console verification, upload, installation, publication or server deployment has been performed.
+
+- New: Media has Audio, NovaFlix and YouTube tabs. Square switches between YouTube and YouTube Music and remembers the choice. Off switch: /data/novacore-lab/media-3tabs.off; YouTube Music also respects ytmusic.off.
+- New: Settings > Nova has a read-only health check and feature switches. Restoring defaults moves known off files into a backup folder. Off switch: /data/novacore-lab/health-check.off. Individual features retain their own off files.
+- New: Save a redacted diagnostic ZIP from Feature switches or the Quick Menu System blade, then download it through the authenticated LAN phone link. Reports stay local. Off switch: /data/novacore-lab/bug-report.off.
+- New: Continue can resume the last selected PC game through the existing paired-PC launch flow. Continue uses the selected PS4 game's cover rather than a random Library slideshow. Off switch: /data/novacore-lab/continue-pc.off.
+- New: Profile badges use the 36 supplied artworks, a main badge and up to three extras. Earned badges sort first; locked badges explain how to earn them. Nova Dev is never awarded locally. Off switch: /data/novacore-lab/badges.off.
+- New: Nova Play has a card-based lounge for real online friends, parties, messages and supported games. New server-dependent cards appear only when returned by a capable server. Off switch: /data/novacore-lab/play-lobby.off.
+- New: Quick Menu v2 adds configurable quick switches, action cards, remembered position, DND and a central Settings page while retaining the blade stack. Off switch: /data/novacore-lab/qm-v2.off.
+- Changed: Top navigation is Home, Library, Nova Play, Media, Pulse, Tools, Settings. PC streaming presence carries the title and platform and remains compatible with older sync replies. The client permits name-change requests at any time and shows server refusal messages; the live server's current name limit is unchanged.
+- Changed: Film hardware is enabled by default with software fallback; film-hardware.off disables it. rc.35 decoder-core and deblock improvements remain enabled with decode-cores.off and deblock-boost.off. Direct RGBA conversion retains ff-rgba.off; smoothing retains video-smooth.off.
+- Changed: Existing Hub, boot animation, Home tiles, favourites, Options hold and friends panels retain hub.off, boot-roll.off, home-tiles.off, home-favs.off, hold-options-pc.off and friends-drop.off. No off files are created by the package build.
+- Testing: This is a local candidate, not a console-tested release. Screenshot action directs users to the PS4 Share button because no capture front door has been verified. Subtitle rendering remains unavailable in the existing player. The server draft is offline reference code only and still needs John's approval, a production backup and integration review.
+
 ## [1.1.0-rc.35] — 2026-12-05 (candidate, package 03.70, helper 94453)
 
 Codex's rc.34 with faster film decoding. Console verification pending; not published.

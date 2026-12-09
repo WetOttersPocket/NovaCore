@@ -1,10 +1,10 @@
-![NovaCore v1.1.0-rc.35 banner](docs/screenshots/v1.1.0-rc.35/banner.png)
+![NovaCore v1.1.0-rc.44 banner](docs/screenshots/v1.1.0-rc.44/banner.png)
 
 # NovaCore 🦦
 
 A free, customisable PS4 dashboard by **WetOttersPocket**. Games, media, friends and tools together, with a **Quick Menu inside Nova, on the PS4 dashboard and over games**.
 
-## 🆕 New: v1.1.0-rc.12 — public test RC
+## 🆕 New: v1.1.0-rc.44 — public test RC
 
 **[Download rc.12](https://github.com/WetOttersPocket/NovaCore/releases/download/v1.1.0-rc.12/NovaCore-v1.1.0-rc.12.pkg)** · [Release notes](https://github.com/WetOttersPocket/NovaCore/releases/tag/v1.1.0-rc.12) · [psnovacore.uk](https://psnovacore.uk)
 
